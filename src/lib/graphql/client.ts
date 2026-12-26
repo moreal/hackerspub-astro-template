@@ -9,11 +9,15 @@ import { siteConfig } from '@/config'
 const client = new GraphQLClient(siteConfig.graphqlEndpoint)
 const sdk = getSdk(client)
 
-export type Article = NonNullable<
-  NonNullable<
-    GetActorWithArticlesQuery['actorByHandle']
-  >['articles']['edges'][number]['node']
->
+type ArticleNode = NonNullable<
+  GetActorWithArticlesQuery['actorByHandle']
+>['articles']['edges'][number]['node']
+
+export type Article = ArticleNode & {
+  slug: string
+  publishedYear: number
+  tags: string[]
+}
 
 export type Actor = NonNullable<GetActorWithArticlesQuery['actorByHandle']>
 
@@ -38,6 +42,12 @@ function isVisibilityAtLeast(
   return articleLevel >= minimumLevel
 }
 
+function toArticle(node: ArticleNode): Article | null {
+  const { slug, publishedYear, tags } = node
+  if (slug == null || publishedYear == null) return null
+  return { ...node, slug, publishedYear, tags: tags ?? [] }
+}
+
 export async function getAllArticles(
   handle: string,
   minimumVisibility: Visibility = 'PUBLIC',
@@ -59,8 +69,12 @@ export async function getAllArticles(
     const edges = response.data.actorByHandle.articles.edges
 
     for (const edge of edges) {
-      if (isVisibilityAtLeast(edge.node.visibility, minimumVisibility)) {
-        articles.push(edge.node)
+      const article = toArticle(edge.node)
+      if (
+        article &&
+        isVisibilityAtLeast(article.visibility, minimumVisibility)
+      ) {
+        articles.push(article)
       }
     }
 
