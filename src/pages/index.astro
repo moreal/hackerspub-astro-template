@@ -35,7 +35,7 @@ const articles = await getAllArticles(
             <RelativeTime
               client:load
               datetime={article.published}
-              className="text-sm text-gray-500"
+              class="text-sm text-gray-500"
             />
             {article.tags.length > 0 && (
               <div class="mt-2 flex flex-wrap gap-2">

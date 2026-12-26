@@ -11,7 +11,9 @@
     "check": "yarn codegen && astro check",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,astro,json,md}": [
@@ -23,23 +25,21 @@
     "graphql-request": "^7.3.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/react": "^4.4.0",
-    "@astrojs/sitemap": "^3.6.0",
-    "@astrojs/tailwind": "^6.0.2",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/solid-js": "^8.0.1",
     "@biomejs/biome": "^2.3.0",
     "@evilmartians/lefthook": "^1.13.6",
     "@graphql-codegen/cli": "^6.0.0",
     "@graphql-codegen/typescript": "^5.0.2",
     "@graphql-codegen/typescript-graphql-request": "^6.3.0",
     "@graphql-codegen/typescript-operations": "^5.0.2",
+    "@playwright/test": "1.63.0",
+    "@solidjs/web": "^2.0.6",
     "@tailwindcss/typography": "^0.5.19",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "astro": "^5.14.5",
+    "astro": "^7.5.3",
     "lint-staged": "^16.2.4",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "solid-js": "^2.0.6",
     "tailwindcss": "3",
     "typescript": "^5.9.3"
   }

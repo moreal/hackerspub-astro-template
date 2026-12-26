@@ -1,0 +1,16 @@
+---
+import { ArticleContent } from '@/components/ArticleContent'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { articleContentVariants } from '../fixtures.mjs'
+
+export function getStaticPaths() {
+  return Object.entries(articleContentVariants).map(([variant, props]) => ({
+    params: { variant },
+    props,
+  }))
+}
+---
+
+<BaseLayout title="ArticleContent">
+  <ArticleContent client:load {...Astro.props} />
+</BaseLayout>

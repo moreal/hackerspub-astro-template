@@ -104,6 +104,17 @@ yarn format
 yarn format:check
 ```
 
+### Visual regression 테스트
+
+로컬 GraphQL 픽스처 서버로 사이트를 빌드한 뒤, 모든 페이지를 `visual/baselines`의 기준 이미지와 비교합니다:
+
+```bash
+yarn playwright install chromium
+yarn test:visual
+```
+
+의도한 디자인 변경이라면 `yarn test:visual:update`로 기준 이미지를 갱신하고 함께 커밋하세요. 기준 이미지는 Linux Chromium에서 만들었으므로 다른 운영체제에서는 플랫폼별 이미지가 따로 필요합니다.
+
 ### Git Hooks
 
 이 프로젝트는 [Lefthook](https://github.com/evilmartians/lefthook)과 lint-staged를 사용하여 커밋 전에 자동으로 코드를 포맷합니다. pre-commit 훅이 스테이징된 파일에 Prettier를 실행합니다.
@@ -213,7 +224,7 @@ export const siteConfig = {
 ## 기술 스택
 
 - [Astro](https://astro.build) - 정적 사이트 생성기
-- [React](https://react.dev) - UI 컴포넌트 (클라이언트 사이드 인터랙티비티)
+- [SolidJS 2](https://www.solidjs.com) - UI 컴포넌트 (클라이언트 사이드 인터랙티비티)
 - [Tailwind CSS](https://tailwindcss.com) - 스타일링
 - [GraphQL Codegen](https://the-guild.dev/graphql/codegen) - 타입 안전 GraphQL 클라이언트
 - [graphql-request](https://github.com/jasonkuhrt/graphql-request) - GraphQL 클라이언트
