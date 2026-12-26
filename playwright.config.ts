@@ -33,7 +33,7 @@ export default defineConfig({
       url: graphqlUrl,
     },
     {
-      command: `yarn astro build --config visual/astro.config.mjs && yarn astro preview --config visual/astro.config.mjs --host 127.0.0.1 --port ${SITE_PORT}`,
+      command: `yarn astro build --config visual/astro.config.mjs && yarn astro preview --config visual/astro.config.mjs --host 127.0.0.1 --port ${SITE_PORT} --ignore-lock`,
       env: {
         GRAPHQL_ENDPOINT: graphqlUrl,
         HACKERSPUB_HANDLE: 'visual',

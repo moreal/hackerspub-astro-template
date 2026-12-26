@@ -1,53 +1,55 @@
-import { useEffect, useState } from 'react'
+import { createSignal, onSettled } from 'solid-js'
 
 interface RelativeTimeProps {
   datetime: string
-  className?: string
+  class?: string
 }
 
-export function RelativeTime({ datetime, className }: RelativeTimeProps) {
-  const [relativeTime, setRelativeTime] = useState<string>('')
+function formatRelativeTime(datetime: string, now: Date): string {
+  const date = new Date(datetime)
+  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000)
 
-  useEffect(() => {
-    const date = new Date(datetime)
-    const now = new Date()
-    const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000)
+  const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' })
 
-    const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' })
+  if (diffInSeconds < 60) {
+    return rtf.format(-diffInSeconds, 'second')
+  }
+  if (diffInSeconds < 3600) {
+    return rtf.format(-Math.floor(diffInSeconds / 60), 'minute')
+  }
+  if (diffInSeconds < 86400) {
+    return rtf.format(-Math.floor(diffInSeconds / 3600), 'hour')
+  }
+  if (diffInSeconds < 2592000) {
+    return rtf.format(-Math.floor(diffInSeconds / 86400), 'day')
+  }
+  if (diffInSeconds < 31536000) {
+    return rtf.format(-Math.floor(diffInSeconds / 2592000), 'month')
+  }
+  return rtf.format(-Math.floor(diffInSeconds / 31536000), 'year')
+}
 
-    let relative: string
-    if (diffInSeconds < 60) {
-      relative = rtf.format(-diffInSeconds, 'second')
-    } else if (diffInSeconds < 3600) {
-      relative = rtf.format(-Math.floor(diffInSeconds / 60), 'minute')
-    } else if (diffInSeconds < 86400) {
-      relative = rtf.format(-Math.floor(diffInSeconds / 3600), 'hour')
-    } else if (diffInSeconds < 2592000) {
-      relative = rtf.format(-Math.floor(diffInSeconds / 86400), 'day')
-    } else if (diffInSeconds < 31536000) {
-      relative = rtf.format(-Math.floor(diffInSeconds / 2592000), 'month')
-    } else {
-      relative = rtf.format(-Math.floor(diffInSeconds / 31536000), 'year')
-    }
+export function RelativeTime(props: RelativeTimeProps) {
+  const [now, setNow] = createSignal<Date>()
 
-    setRelativeTime(relative)
-  }, [datetime])
+  onSettled(() => {
+    setNow(new Date())
+  })
 
-  if (!relativeTime) {
-    return (
-      <time className={className} dateTime={datetime}>
-        {new Date(datetime).toLocaleDateString()}
-      </time>
-    )
+  const label = () => {
+    const current = now()
+    return current
+      ? formatRelativeTime(props.datetime, current)
+      : new Date(props.datetime).toLocaleDateString()
   }
 
   return (
     <time
-      className={className}
-      dateTime={datetime}
-      title={new Date(datetime).toLocaleString()}
+      class={props.class}
+      datetime={props.datetime}
+      title={now() && new Date(props.datetime).toLocaleString()}
     >
-      {relativeTime}
+      {label()}
     </time>
   )
 }

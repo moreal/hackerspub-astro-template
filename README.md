@@ -104,6 +104,17 @@ Check if code is formatted correctly:
 yarn format:check
 ```
 
+### Visual regression tests
+
+Build the site against a local GraphQL fixture server and compare every page with the baselines in `visual/baselines`:
+
+```bash
+yarn playwright install chromium
+yarn test:visual
+```
+
+For intentional design changes, run `yarn test:visual:update` and commit the updated baselines. The baselines were created with Chromium on Linux, so other operating systems need their own platform-specific images.
+
 ### Git Hooks
 
 This project uses [Lefthook](https://github.com/evilmartians/lefthook) and lint-staged to automatically format code before commits. The pre-commit hook will run Prettier on staged files.
@@ -213,7 +224,7 @@ You can customize the typography styles in `tailwind.config.mjs`.
 ## Tech Stack
 
 - [Astro](https://astro.build) - Static Site Generator
-- [React](https://react.dev) - UI components (for client-side interactivity)
+- [SolidJS 2](https://www.solidjs.com) - UI components (for client-side interactivity)
 - [Tailwind CSS](https://tailwindcss.com) - Styling
 - [GraphQL Codegen](https://the-guild.dev/graphql/codegen) - Type-safe GraphQL client
 - [graphql-request](https://github.com/jasonkuhrt/graphql-request) - GraphQL client

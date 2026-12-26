@@ -2,8 +2,8 @@
   "extends": "astro/tsconfigs/strictest",
   "compilerOptions": {
     "moduleResolution": "Bundler",
-    "jsx": "react-jsx",
-    "jsxImportSource": "react",
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
     "verbatimModuleSyntax": false,
     "baseUrl": ".",
     "paths": {
