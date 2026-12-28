@@ -42,5 +42,9 @@
     "solid-js": "^2.0.6",
     "tailwindcss": "3",
     "typescript": "^5.9.3"
+  },
+  "resolutions": {
+    "node-gyp/tar": "^8.0.0",
+    "cacache/tar": "^8.0.0"
   }
 }
